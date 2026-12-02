@@ -8,13 +8,13 @@ import {
     StringColumn,
 } from '@servicenow/sdk/core'
 
-export const x_2300649_hirefl_0_readiness_verification = Table({
-    name: 'x_2300649_hirefl_0_readiness_verification',
+export const x_snc_hireflow36_0_readiness_verification = Table({
+    name: 'x_snc_hireflow36_0_readiness_verification',
     label: 'HireFlow Readiness Verification',
     audit: true,
     schema: {
-        joiner: ReferenceColumn({ label: 'Joiner', referenceTable: 'x_2300649_hirefl_0_joiner', mandatory: true }),
-        snapshot: ReferenceColumn({ label: 'Snapshot', referenceTable: 'x_2300649_hirefl_0_readiness_snapshot', mandatory: true }),
+        joiner: ReferenceColumn({ label: 'Joiner', referenceTable: 'x_snc_hireflow36_0_joiner', mandatory: true }),
+        snapshot: ReferenceColumn({ label: 'Snapshot', referenceTable: 'x_snc_hireflow36_0_readiness_snapshot', mandatory: true }),
         verification_date: DateTimeColumn({ label: 'Verification Date', mandatory: true }),
         final_score: DecimalColumn({ label: 'Final Score', readOnly: true }),
         threshold: DecimalColumn({ label: 'Threshold', mandatory: true }),

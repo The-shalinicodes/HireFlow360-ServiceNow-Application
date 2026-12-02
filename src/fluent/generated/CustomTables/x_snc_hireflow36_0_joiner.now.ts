@@ -10,12 +10,13 @@ import {
     EmailColumn,
 } from '@servicenow/sdk/core'
 
-export const x_2300649_hirefl_0_joiner = Table({
-    name: 'x_2300649_hirefl_0_joiner',
+export const x_snc_hireflow36_0_joiner = Table({
+    name: 'x_snc_hireflow36_0_joiner',
     label: 'HireFlow Joiner',
     audit: true,
+    autoNumber: { prefix: 'JNR', number: 1000, numberOfDigits: 6 },
     schema: {
-        joiner_id: StringColumn({ label: 'Joiner ID', maxLength: 40, readOnly: true, unique: true, display: true }),
+        joiner_id: StringColumn({ label: 'Joiner ID', maxLength: 40, readOnly: true, unique: true, display: true, default: 'javascript:global.getNextObjNumberPadded();' }),
         full_name: StringColumn({ label: 'Full Name', maxLength: 150, mandatory: true }),
         personal_email: EmailColumn({ label: 'Personal Email', mandatory: true }),
         source: ChoiceColumn({
@@ -52,11 +53,11 @@ export const x_2300649_hirefl_0_joiner = Table({
         department: ReferenceColumn({ label: 'Department', referenceTable: 'cmn_department', mandatory: true }),
         manager: ReferenceColumn({ label: 'Manager', referenceTable: 'sys_user' }),
         buddy: ReferenceColumn({ label: 'Buddy', referenceTable: 'sys_user' }),
-        batch: ReferenceColumn({ label: 'Batch', referenceTable: 'x_2300649_hirefl_0_batch' }),
         location: ReferenceColumn({ label: 'Location', referenceTable: 'cmn_location', mandatory: true }),
-        template: ReferenceColumn({ label: 'Template', referenceTable: 'x_2300649_hirefl_0_onboarding_template' }),
+        template: ReferenceColumn({ label: 'Template', referenceTable: 'sn_hr_le_activity_set' }),
         joining_date: DateColumn({ label: 'Joining Date', mandatory: true }),
         actual_joining_date: DateColumn({ label: 'Actual Joining Date' }),
+        date_of_birth: DateColumn({ label: 'Date of Birth' }),
         validation_status: ChoiceColumn({
             label: 'Validation Status',
             choices: {
@@ -68,6 +69,25 @@ export const x_2300649_hirefl_0_joiner = Table({
             default: 'pending',
             mandatory: true,
         }),
+        eligibility_status: ChoiceColumn({
+            label: 'Eligibility Status',
+            choices: { pending: { label: 'Pending' }, verified: { label: 'Verified' } },
+            default: 'pending',
+            mandatory: true,
+        }),
+        qualification: ChoiceColumn({
+            label: 'Qualification',
+            choices: {
+                bachelors: { label: 'UG' },
+                masters: { label: "Master's Degree" },
+                diploma: { label: 'Diploma' },
+                doctorate: { label: 'Doctorate' },
+                other: { label: 'Other' },
+            },
+        }),
+        total_experience: IntegerColumn({ label: 'Total Experience (Years)' }),
+        current_company: StringColumn({ label: 'Current Company', maxLength: 150 }),
+        skills: StringColumn({ label: 'Skills', maxLength: 2000 }),
         validation_retry_count: IntegerColumn({ label: 'Validation Retry Count', default: 0, mandatory: true }),
         lifecycle_status: ChoiceColumn({
             label: 'Lifecycle Status',

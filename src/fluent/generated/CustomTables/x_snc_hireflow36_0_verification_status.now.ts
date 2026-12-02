@@ -7,12 +7,12 @@ import {
     BooleanColumn,
 } from '@servicenow/sdk/core'
 
-export const x_2300649_hirefl_0_verification_status = Table({
-    name: 'x_2300649_hirefl_0_verification_status',
+export const x_snc_hireflow36_0_verification_status = Table({
+    name: 'x_snc_hireflow36_0_verification_status',
     label: 'HireFlow Verification Status',
     audit: true,
     schema: {
-        joiner: ReferenceColumn({ label: 'Joiner', referenceTable: 'x_2300649_hirefl_0_joiner', mandatory: true }),
+        joiner: ReferenceColumn({ label: 'Joiner', referenceTable: 'x_snc_hireflow36_0_joiner', mandatory: true }),
         verification_type: ChoiceColumn({
             label: 'Verification Type',
             choices: {
@@ -22,7 +22,7 @@ export const x_2300649_hirefl_0_verification_status = Table({
             },
             mandatory: true,
         }),
-        vendor: ReferenceColumn({ label: 'Vendor', referenceTable: 'x_2300649_hirefl_0_bgv_vendor' }),
+        vendor: ReferenceColumn({ label: 'Vendor', referenceTable: 'core_company' }),
         state: ChoiceColumn({
             label: 'State',
             choices: {
@@ -40,6 +40,7 @@ export const x_2300649_hirefl_0_verification_status = Table({
         completed_at: DateTimeColumn({ label: 'Completed At' }),
         verified_by: ReferenceColumn({ label: 'Verified By', referenceTable: 'sys_user' }),
         external_reference: StringColumn({ label: 'External Reference', maxLength: 100 }),
+        submission_data: StringColumn({ label: 'Submission Data', maxLength: 4000 }),
         remarks: StringColumn({ label: 'Remarks', maxLength: 4000 }),
         sla_due_date: DateTimeColumn({ label: 'SLA Due Date', readOnly: true }),
         active: BooleanColumn({ label: 'Active', default: true, mandatory: true }),

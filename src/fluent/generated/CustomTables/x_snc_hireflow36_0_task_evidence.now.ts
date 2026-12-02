@@ -7,13 +7,13 @@ import {
     StringColumn,
 } from '@servicenow/sdk/core'
 
-export const x_2300649_hirefl_0_task_evidence = Table({
-    name: 'x_2300649_hirefl_0_task_evidence',
+export const x_snc_hireflow36_0_task_evidence = Table({
+    name: 'x_snc_hireflow36_0_task_evidence',
     label: 'HireFlow Task Evidence',
     audit: true,
     schema: {
-        joiner: ReferenceColumn({ label: 'Joiner', referenceTable: 'x_2300649_hirefl_0_joiner', mandatory: true }),
-        onboarding_task: ReferenceColumn({ label: 'Onboarding Task', referenceTable: 'x_2300649_hirefl_0_onboarding_task', mandatory: true }),
+        joiner: ReferenceColumn({ label: 'Joiner', referenceTable: 'x_snc_hireflow36_0_joiner', mandatory: true }),
+        onboarding_task: ReferenceColumn({ label: 'Onboarding Task', referenceTable: 'x_snc_hireflow36_0_onboarding_task', mandatory: true }),
         evidence_type: ChoiceColumn({
             label: 'Evidence Type',
             choices: {
@@ -36,7 +36,13 @@ export const x_2300649_hirefl_0_task_evidence = Table({
         }),
         source_table: StringColumn({ label: 'Source Table', maxLength: 80 }),
         source_record: StringColumn({ label: 'Source Record (sys_id)', maxLength: 32 }),
-        integration_transaction: ReferenceColumn({ label: 'Integration Transaction', referenceTable: 'x_2300649_hirefl_0_integration_transaction_log' }),
+        integration_transaction: StringColumn({ label: 'Integration Transaction', maxLength: 40 }),
+        bgv_resubmission: BooleanColumn({ label: 'BGV Resubmission', default: false, mandatory: true }),
+        bgv_submission_number: StringColumn({ label: 'BGV Submission Number', maxLength: 40 }),
+        bgv_previous_submission: ReferenceColumn({ label: 'BGV Previous Submission', referenceTable: 'x_snc_hireflow36_0_task_evidence' }),
+        bgv_reviewer_comments: StringColumn({ label: 'BGV Reviewer Comments', maxLength: 1000 }),
+        bgv_document_type: StringColumn({ label: 'BGV Document Type', maxLength: 40 }),
+        bgv_submission_comments: StringColumn({ label: 'BGV Submission Comments', maxLength: 1000 }),
         valid: BooleanColumn({ label: 'Valid', default: false, mandatory: true, readOnly: true }),
         review_status: ChoiceColumn({
             label: 'Review Status',

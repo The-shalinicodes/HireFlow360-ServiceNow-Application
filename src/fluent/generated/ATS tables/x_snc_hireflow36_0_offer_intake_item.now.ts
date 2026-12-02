@@ -6,13 +6,14 @@ import {
     ChoiceColumn,
 } from '@servicenow/sdk/core'
 
-export const x_2300649_hirefl_0_offer_intake_item = Table({
-    name: 'x_2300649_hirefl_0_offer_intake_item',
+export const x_snc_hireflow36_0_offer_intake_item = Table({
+    name: 'x_snc_hireflow36_0_offer_intake_item',
     label: 'HireFlow Offer Intake Item',
+    display: 'file_name',
     schema: {
         intake: ReferenceColumn({
             label: 'Offer Intake Batch',
-            referenceTable: 'x_2300649_hirefl_0_offer_intake',
+            referenceTable: 'x_snc_hireflow36_0_offer_intake',
             mandatory: true,
         }),
 
@@ -51,19 +52,15 @@ export const x_2300649_hirefl_0_offer_intake_item = Table({
             maxLength: 2000,
         }),
 
-        applicant: ReferenceColumn({
-            label: 'Matched Applicant',
-            referenceTable: 'x_2300649_hirefl_0_applicant',
-        }),
 
         offer: ReferenceColumn({
             label: 'Generated Offer',
-            referenceTable: 'x_2300649_hirefl_0_offer',
+            referenceTable: 'x_snc_hireflow36_0_offer',
         }),
 
         joiner: ReferenceColumn({
             label: 'Generated Joiner',
-            referenceTable: 'x_2300649_hirefl_0_joiner',
+            referenceTable: 'x_snc_hireflow36_0_joiner',
         }),
     },
 })

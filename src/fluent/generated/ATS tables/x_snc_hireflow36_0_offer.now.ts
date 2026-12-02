@@ -5,28 +5,58 @@ import {
     ReferenceColumn,
     DateColumn,
     ChoiceColumn,
+    EmailColumn,
+    IntegerColumn,
 } from '@servicenow/sdk/core'
 
-export const x_2300649_hirefl_0_offer = Table({
-    name: 'x_2300649_hirefl_0_offer',
+export const x_snc_hireflow36_0_offer = Table({
+    name: 'x_snc_hireflow36_0_offer',
     label: 'HireFlow Offer',
+    audit: true,
+    display: 'offer_id',
+    autoNumber: { prefix: 'OFR', number: 1000, numberOfDigits: 6 },
     schema: {
         offer_id: StringColumn({
             label: 'Offer ID',
             maxLength: 40,
             readOnly: true,
             unique: true,
+            default: 'javascript:global.getNextObjNumberPadded();',
         }),
-        job_application: ReferenceColumn({
-            label: 'Job Application',
-            referenceTable: 'x_2300649_hirefl_0_job_application',
+        candidate_name: StringColumn({ label: 'Candidate Name', maxLength: 150, mandatory: true }),
+        personal_email: EmailColumn({ label: 'Personal Email', mandatory: true }),
+        job_role: ChoiceColumn({
+            label: 'Job Role',
+            choices: {
+                software_engineer: { label: 'Software Engineer' },
+                senior_software_engineer: { label: 'Senior Software Engineer' },
+                qa_engineer: { label: 'QA Engineer' },
+                devops_engineer: { label: 'DevOps Engineer' },
+                business_analyst: { label: 'Business Analyst' },
+                data_analyst: { label: 'Data Analyst' },
+                project_manager: { label: 'Project Manager' },
+                support_engineer: { label: 'Support Engineer' },
+                hr_executive: { label: 'HR Executive' },
+                other: { label: 'Other' },
+            },
             mandatory: true,
         }),
-        applicant: ReferenceColumn({
-            label: 'Applicant',
-            referenceTable: 'x_2300649_hirefl_0_applicant',
-            mandatory: true,
+        department: ReferenceColumn({ label: 'Department', referenceTable: 'cmn_department', mandatory: true }),
+        location: ReferenceColumn({ label: 'Location', referenceTable: 'cmn_location', mandatory: true }),
+        manager: ReferenceColumn({ label: 'Manager', referenceTable: 'sys_user' }),
+        qualification: ChoiceColumn({
+            label: 'Qualification',
+            choices: {
+                bachelors: { label: 'UG' },
+                masters: { label: "Master's Degree" },
+                diploma: { label: 'Diploma' },
+                doctorate: { label: 'Doctorate' },
+                other: { label: 'Other' },
+            },
         }),
+        total_experience: IntegerColumn({ label: 'Total Experience (Years)' }),
+        current_company: StringColumn({ label: 'Current Company', maxLength: 150 }),
+        skills: StringColumn({ label: 'Skills', maxLength: 2000 }),
         offer_status: ChoiceColumn({
             label: 'Offer Status',
             choices: {
@@ -58,7 +88,7 @@ export const x_2300649_hirefl_0_offer = Table({
         }),
         joiner: ReferenceColumn({
             label: 'Created Joiner',
-            referenceTable: 'x_2300649_hirefl_0_joiner',
+            referenceTable: 'x_snc_hireflow36_0_joiner',
         }),
         handoff_status: ChoiceColumn({
             label: 'Onboarding Handoff Status',

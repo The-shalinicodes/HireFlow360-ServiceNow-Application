@@ -9,12 +9,12 @@ import {
     BooleanColumn,
 } from '@servicenow/sdk/core'
 
-export const x_2300649_hirefl_0_readiness_snapshot = Table({
-    name: 'x_2300649_hirefl_0_readiness_snapshot',
+export const x_snc_hireflow36_0_readiness_snapshot = Table({
+    name: 'x_snc_hireflow36_0_readiness_snapshot',
     label: 'HireFlow Readiness Snapshot',
     audit: true,
     schema: {
-        joiner: ReferenceColumn({ label: 'Joiner', referenceTable: 'x_2300649_hirefl_0_joiner', mandatory: true }),
+        joiner: ReferenceColumn({ label: 'Joiner', referenceTable: 'x_snc_hireflow36_0_joiner', mandatory: true }),
         run_date: DateTimeColumn({ label: 'Run Date', mandatory: true }),
         readiness_score: DecimalColumn({ label: 'Readiness Score', readOnly: true }),
         threshold: DecimalColumn({ label: 'Threshold', mandatory: true }),
@@ -27,7 +27,16 @@ export const x_2300649_hirefl_0_readiness_snapshot = Table({
             },
             mandatory: true,
         }),
-        earliest_blocker: ReferenceColumn({ label: 'Earliest Blocker', referenceTable: 'x_2300649_hirefl_0_onboarding_task' }),
+        forecast_status: ChoiceColumn({
+            label: 'Forecast Status',
+            choices: {
+                on_track: { label: 'On Track' },
+                at_risk: { label: 'At Risk' },
+                forecast_late: { label: 'Forecast Late' },
+                partial: { label: 'Partial Forecast' },
+            },
+        }),
+        earliest_blocker: ReferenceColumn({ label: 'Earliest Blocker', referenceTable: 'x_snc_hireflow36_0_onboarding_task' }),
         forecast_date: DateTimeColumn({ label: 'Forecast Date' }),
         mandatory_pending_count: IntegerColumn({ label: 'Mandatory Pending Count', default: 0, mandatory: true }),
         evidence_pending_count: IntegerColumn({ label: 'Evidence Pending Count', default: 0, mandatory: true }),

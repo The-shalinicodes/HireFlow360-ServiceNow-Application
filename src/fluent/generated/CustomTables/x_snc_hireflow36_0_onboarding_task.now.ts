@@ -15,8 +15,8 @@ import {
 // Verification Status links the onboarding task to its corresponding
 // BGV / PF / ESI verification record.
 
-export const x_2300649_hirefl_0_onboarding_task = Table({
-    name: 'x_2300649_hirefl_0_onboarding_task',
+export const x_snc_hireflow36_0_onboarding_task = Table({
+    name: 'x_snc_hireflow36_0_onboarding_task',
     label: 'HireFlow Onboarding Task',
     audit: true,
     extends: 'task',
@@ -24,20 +24,23 @@ export const x_2300649_hirefl_0_onboarding_task = Table({
     schema: {
         joiner: ReferenceColumn({
             label: 'Joiner',
-            referenceTable: 'x_2300649_hirefl_0_joiner',
+            referenceTable: 'x_snc_hireflow36_0_joiner',
             mandatory: true,
         }),
 
         template_task: ReferenceColumn({
             label: 'Template Task',
-            referenceTable: 'x_2300649_hirefl_0_template_task',
-            mandatory: true,
+            referenceTable: 'sn_hr_le_activity',
         }),
+
+        bgv_vendor_started_at: DateTimeColumn({ label: 'BGV Vendor Started At' }),
+        bgv_vendor_completed_at: DateTimeColumn({ label: 'BGV Vendor Completed At' }),
+        depends_on: ReferenceColumn({ label: 'Depends On', referenceTable: 'x_snc_hireflow36_0_onboarding_task' }),
 
         // Links this onboarding task to its verification record.
         verification_status: ReferenceColumn({
             label: 'Verification Status',
-            referenceTable: 'x_2300649_hirefl_0_verification_status',
+            referenceTable: 'x_snc_hireflow36_0_verification_status',
         }),
 
         requested_on: DateTimeColumn({

@@ -10,8 +10,8 @@ import {
     BooleanColumn,
 } from '@servicenow/sdk/core'
 
-export const x_2300649_hirefl_0_fulfilment_baseline = Table({
-    name: 'x_2300649_hirefl_0_fulfilment_baseline',
+export const x_snc_hireflow36_0_fulfilment_baseline = Table({
+    name: 'x_snc_hireflow36_0_fulfilment_baseline',
     label: 'HireFlow Fulfilment Baseline',
     schema: {
         task_name: StringColumn({ label: 'Task Name', maxLength: 150, mandatory: true, display: true }),

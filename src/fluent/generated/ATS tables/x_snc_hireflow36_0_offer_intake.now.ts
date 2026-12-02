@@ -7,15 +7,18 @@ import {
     IntegerColumn,
 } from '@servicenow/sdk/core'
 
-export const x_2300649_hirefl_0_offer_intake = Table({
-    name: 'x_2300649_hirefl_0_offer_intake',
+export const x_snc_hireflow36_0_offer_intake = Table({
+    name: 'x_snc_hireflow36_0_offer_intake',
     label: 'HireFlow Offer Intake',
+    display: 'intake_id',
+    autoNumber: { prefix: 'INT', number: 1000, numberOfDigits: 6 },
     schema: {
         intake_id: StringColumn({
             label: 'Intake ID',
             maxLength: 40,
             readOnly: true,
             unique: true,
+            default: 'javascript:global.getNextObjNumberPadded();',
         }),
 
         processing_mode: ChoiceColumn({

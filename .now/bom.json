@@ -1,0 +1,33 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "metadata": {
+    "tools": {
+      "components": [
+        {
+          "type": "library",
+          "name": "sdk-build-plugins",
+          "group": "@servicenow",
+          "version": "4.14.3",
+          "author": "ServiceNow"
+        }
+      ]
+    },
+    "component": {
+      "type": "application",
+      "name": "hireflow360-servicenow",
+      "version": "1.0.0",
+      "bom-ref": "pkg:servicenow/hireflow360-servicenow@1.0.0?sys_scope_id=00000000000000000000000000000000",
+      "description": "HireFlow 360 ServiceNow application - migrated Fluent SDK source",
+      "purl": "pkg:servicenow/hireflow360-servicenow@1.0.0?sys_scope_id=00000000000000000000000000000000"
+    }
+  },
+  "components": [],
+  "dependencies": [
+    {
+      "ref": "pkg:servicenow/hireflow360-servicenow@1.0.0?sys_scope_id=00000000000000000000000000000000"
+    }
+  ]
+}
